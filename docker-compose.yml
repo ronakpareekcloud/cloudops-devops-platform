@@ -1,0 +1,10 @@
+services:
+  api:
+    build: .
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      APP_VERSION: ${APP_VERSION:-local}
+      PORT: ${PORT:-8080}
+    ports:
+      - "${PORT:-8080}:8080"
+    restart: unless-stopped
